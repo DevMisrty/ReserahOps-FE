@@ -1,0 +1,143 @@
+
+:root {
+    --primary-blue: #2596be;
+    --sidebar-width: 16rem;
+    --white: #ffffff;
+    --bg-light: #f8fafc;
+    --text-white-muted: rgba(255, 255, 255, 0.6);
+    --nav-hover: rgba(255, 255, 255, 0.1);
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--primary-blue);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    z-index: 20;
+}
+
+.logo-section {
+    padding: 1.5rem;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon-container {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--primary-blue);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.brand-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text-main {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.brand-text-sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    align-self: flex-end;
+    margin-top: -2px;
+    letter-spacing: 0.2em;
+}
+
+.nav-container {
+    flex: 1;
+    margin-top: 1rem;
+}
+
+.sidebar-nav-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--white);
+    transition: background-color 0.2s;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sidebar-nav-button:hover {
+    background-color: var(--nav-hover);
+}
+
+.sidebar-nav-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    opacity: 0.9;
+}
+
+.sidebar-nav-button:hover svg {
+    opacity: 1;
+}
+
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    color: var(--text-white-muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: #4ade80;
+}
+
+.main-view {
+    flex: 1;
+    background-color: var(--bg-light);
+}
