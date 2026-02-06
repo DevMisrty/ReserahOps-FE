@@ -34,6 +34,7 @@ import ViewCasManCase from "../pages/CaseManager/ViewCasManCase.jsx";
 import MyAssignedCases from "../pages/Researcher/Table/MyAssignedCasesRes.jsx";
 import ForgotPassword from "../pages/AuthPages/ForgotPassword.jsx";
 import ResetPassword from "../pages/AuthPages/ResetPassword.jsx";
+import NotFound from "../pages/NotFound.jsx";
 
 
 const ResearchopsRoutes = () => {
@@ -45,6 +46,7 @@ const ResearchopsRoutes = () => {
             <Route path={"/forgot-password"} element={<ForgotPassword />} />
             <Route path={"/reset-password/:id"} element={<ResetPassword />} />
             <Route path="/logout" element={<Logout />} />
+            <Route path="*" element={<LoginPage />} />
 
             {/* Admin Routes, /admin.cs will be Home Page  */}
             <Route element={<AuthGuard allowedRole={[UsersRole.admin]} />} >
@@ -60,7 +62,8 @@ const ResearchopsRoutes = () => {
                     <Route path="create/rs" element={<AddResearcher />} />
                     <Route path="edit/cm/:id" element={<EditCaseManagerDetails />} />
                     <Route path="edit/rs/:id" element={<EditResearcher />} />
-                    <Route path="edit/case/:id" element={<EditCaseAdmin />} />
+                    <Route path="*" element={<NotFound />} />
+
                 </Route>
             </Route>
 
@@ -79,6 +82,7 @@ const ResearchopsRoutes = () => {
                     <Route path="case/:id" element={<ViewCasManCase />} />
                     <Route path="case/edit/:id" element={<EditCasePage />} />
                     <Route path={"profile"} element={<MyCaseManProfile />} />
+                    <Route path="*" element={<NotFound />} />
                     {/*<Route path="/cm/edit/case/:id" element={} />*/}
                 </Route>
             </Route>
@@ -94,17 +98,11 @@ const ResearchopsRoutes = () => {
                     <Route path="case/:id" element={<ViewCaseForm />} />
                     <Route path="case/edit/:id" element={<EditCasePage />} />
                     <Route path={"profile"} element={<MyProfileResearcher />} />
+                    <Route path="*" element={<NotFound />} />
                     {/*<Route path="/rs/register/:token" element={} />*/}
                     {/*<Route path="/rs/cases" element={} />*/}
                 </Route>
             </Route>
-
-            <Route element={<AuthGuard allowedRole={[UsersRole.cm, UsersRole.admin, UsersRole.rs]} />} >
-                {/* General but Restricted routes,   */}
-                {/*<Route path="/case/:id" element={} />*/}
-            </Route>
-
-
         </Routes>
     )
 
