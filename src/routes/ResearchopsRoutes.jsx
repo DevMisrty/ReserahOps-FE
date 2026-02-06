@@ -46,7 +46,6 @@ const ResearchopsRoutes = () => {
             <Route path={"/forgot-password"} element={<ForgotPassword />} />
             <Route path={"/reset-password/:id"} element={<ResetPassword />} />
             <Route path="/logout" element={<Logout />} />
-            <Route path="*" element={<LoginPage />} />
 
             {/* Admin Routes, /admin.cs will be Home Page  */}
             <Route element={<AuthGuard allowedRole={[UsersRole.admin]} />} >
@@ -103,6 +102,8 @@ const ResearchopsRoutes = () => {
                     {/*<Route path="/rs/cases" element={} />*/}
                 </Route>
             </Route>
+
+            <Route path="*" element={<LoginPage />} />
         </Routes>
     )
 
